@@ -3,12 +3,10 @@ import BottomNav from '@/components/ui/BottomNav';
 import { Toaster } from "@/components/ui/sonner";
 
 export default function Layout({ children }) {
-    return (
-        <div className="min-h-screen bg-zinc-50">
-            <style>{`
+  return (
+    <div className="min-h-screen bg-zinc-50">
+      <style>{`
         :root {
-          --primary: 45 93% 72%;
-          --primary-foreground: 0 0% 15%;
         }
         
         .pb-safe {
@@ -44,21 +42,21 @@ export default function Layout({ children }) {
         }
       `}</style>
 
-            <main className="pb-20">
-                {children}
-            </main>
+      <main className="pb-20">
+        {children}
+      </main>
 
-            <BottomNav />
-            <Toaster
-                position="top-center"
-                toastOptions={{
-                    style: {
-                        background: '#18181b',
-                        color: 'white',
-                        border: 'none',
-                    },
-                }}
-            />
-        </div>
-    );
+      <BottomNav />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: '#18181b',
+            color: 'white',
+            border: 'none',
+          },
+        }}
+      />
+    </div>
+  );
 }

@@ -5,5 +5,9 @@ export function cn(...inputs) {
     return twMerge(clsx(inputs))
 }
 
-
 export const isIframe = window.self !== window.top;
+
+export const createPageUrl = (pageName) => {
+    if (pageName === 'Dashboard') return '/';
+    return `/${pageName}`;
+};

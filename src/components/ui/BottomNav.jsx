@@ -3,7 +3,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, PieChart, History, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { createPageUrl } from '@/utils';
+import { createPageUrl } from '@/lib/utils';
 
 export default function BottomNav() {
     const location = useLocation();

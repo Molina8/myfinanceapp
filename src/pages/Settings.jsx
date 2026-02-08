@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/lib/AuthContext';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -25,12 +26,8 @@ import { cn } from '@/lib/utils';
 export default function Settings() {
     const [savingsGoal, setSavingsGoal] = useState('');
     const [isDeleting, setIsDeleting] = useState(false);
+    const { user, logout } = useAuth();
     const queryClient = useQueryClient();
-
-    const { data: user, isLoading: userLoading } = useQuery({
-        queryKey: ['user'],
-        queryFn: () => base44.auth.me(),
-    });
 
     const { data: transactions = [] } = useQuery({
         queryKey: ['transactions'],
@@ -74,7 +71,7 @@ export default function Settings() {
     };
 
     const handleLogout = () => {
-        base44.auth.logout();
+        logout();
     };
 
     const settingsSections = [
@@ -121,13 +118,8 @@ export default function Settings() {
         { icon: HelpCircle, label: 'Ayuda', badge: null },
     ];
 
-    if (userLoading) {
-        return (
-            <div className="min-h-screen bg-zinc-50 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-amber-400 animate-spin" />
-            </div>
-        );
-    }
+    // No explicit loading check because AuthContext handles initial loading in App.jsx
+    // but we can check if data is ready for detailed view if needed.
 
     return (
         <div className="min-h-screen bg-zinc-50 pb-24">
@@ -145,11 +137,15 @@ export default function Settings() {
                     className="bg-white rounded-2xl p-6 border border-zinc-100"
                 >
                     <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-400 flex items-center justify-center">
-                            <User className="w-8 h-8 text-zinc-800" />
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-400 flex items-center justify-center overflow-hidden">
+                            {user?.photoURL ? (
+                                <img src={user.photoURL} alt={user.name} className="w-full h-full object-cover" />
+                            ) : (
+                                <User className="w-8 h-8 text-zinc-800" />
+                            )}
                         </div>
                         <div>
-                            <p className="font-semibold text-zinc-800">{user?.full_name || 'Usuario'}</p>
+                            <p className="font-semibold text-zinc-800">{user?.name || user?.displayName || 'Usuario'}</p>
                             <p className="text-sm text-zinc-500">{user?.email}</p>
                         </div>
                     </div>

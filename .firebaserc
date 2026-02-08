@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "myfinanceapp"
-  }
+    "default": "myfinanceapp",
+    "myfinance": "myfinanceapp-de69f"
+  },
+  "targets": {},
+  "etags": {}
 }

@@ -11,7 +11,10 @@ import RecentTransactions from '@/components/dashboard/RecentTransactions';
 import QuickAddButton from '@/components/transactions/QuickAddButton';
 import QuickAddModal from '@/components/transactions/QuickAddModal';
 
+import { useAuth } from '@/lib/AuthContext';
+
 export default function Dashboard() {
+    const { user } = useAuth();
     const [showAddModal, setShowAddModal] = useState(false);
     const queryClient = useQueryClient();
 
@@ -89,7 +92,7 @@ export default function Dashboard() {
                         {format(currentMonth, "MMMM yyyy", { locale: es })}
                     </p>
                     <h1 className="text-2xl font-bold text-zinc-900">
-                        Tu resumen
+                        Hola, {user?.name?.split(' ')[0] || 'Usuario'}
                     </h1>
                 </motion.div>
             </div>

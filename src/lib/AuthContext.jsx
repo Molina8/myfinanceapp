@@ -9,7 +9,7 @@ import {
 } from '../services/authService';
 import { isFirebaseConfigured } from '../config/firebase';
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -17,24 +17,7 @@ export const AuthProvider = ({ children }) => {
     const [isLoadingAuth, setIsLoadingAuth] = useState(true);
     const [authError, setAuthError] = useState(null);
 
-    // Check if Firebase is configured
-    const firebaseEnabled = isFirebaseConfigured();
-
     useEffect(() => {
-        if (!firebaseEnabled) {
-            // Fallback to local mode - set mock user
-            setUser({
-                id: 'local-user',
-                email: 'demo@example.com',
-                name: 'Demo User (Local Mode)',
-                displayName: 'Demo User'
-            });
-            setIsAuthenticated(true);
-            setIsLoadingAuth(false);
-            console.log('🔧 Running in LOCAL MODE (Firebase not configured)');
-            return;
-        }
-
         // Firebase mode - listen to auth state changes
         console.log('🔥 Running in FIREBASE MODE');
         const unsubscribe = onAuthChange((firebaseUser) => {
@@ -55,12 +38,9 @@ export const AuthProvider = ({ children }) => {
         });
 
         return () => unsubscribe();
-    }, [firebaseEnabled]);
+    }, []);
 
     const login = async (email, password) => {
-        if (!firebaseEnabled) {
-            throw new Error('Firebase not configured');
-        }
 
         try {
             setAuthError(null);
@@ -72,9 +52,6 @@ export const AuthProvider = ({ children }) => {
     };
 
     const loginGoogle = async () => {
-        if (!firebaseEnabled) {
-            throw new Error('Firebase not configured');
-        }
 
         try {
             setAuthError(null);
@@ -86,9 +63,6 @@ export const AuthProvider = ({ children }) => {
     };
 
     const register = async (email, password, displayName) => {
-        if (!firebaseEnabled) {
-            throw new Error('Firebase not configured');
-        }
 
         try {
             setAuthError(null);
@@ -100,11 +74,6 @@ export const AuthProvider = ({ children }) => {
     };
 
     const logout = async () => {
-        if (!firebaseEnabled) {
-            // In local mode, just reload
-            window.location.reload();
-            return;
-        }
 
         try {
             await firebaseLogout();
@@ -114,7 +83,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     const navigateToLogin = () => {
-        if (firebaseEnabled && !isAuthenticated) {
+        if (!isAuthenticated) {
             window.location.href = '/login';
         }
     };
@@ -125,7 +94,6 @@ export const AuthProvider = ({ children }) => {
             isAuthenticated,
             isLoadingAuth,
             authError,
-            firebaseEnabled,
             login,
             loginGoogle,
             register,
